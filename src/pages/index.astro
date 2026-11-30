@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import ReadyHouses from "../components/ReadyHouses.astro";
+import Included from "../components/Included.astro";
+import Towns from "../components/Towns.astro";
+import Projects from "../components/Projects.astro";
+import Terms from "../components/Terms.astro";
+import About from "../components/About.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { contacts, socials, houses } from "../data/site";
+
+const title = "Готові будинки з ділянкою під Києвом — котеджні містечка Evrodim";
+const description = "Готові будинки від 5 557 500 ₴ з ділянкою 5,5–8 соток у вартості, проєкти від 68 м², розтермінування від забудовника. Містечка 5–36 км від Києва. (097) 250-50-50.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "RealEstateAgent",
+      "@id": "#org",
+      name: "Evrodim",
+      telephone: "+380972505050",
+      email: contacts.email,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "вул. Соборна, 2В, БЦ «Golden River», офіс 1",
+        addressLocality: "Петропавлівська Борщагівка",
+        addressRegion: "Київська область",
+        addressCountry: "UA",
+      },
+      openingHours: "Mo-Fr 09:00-17:00",
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "ItemList",
+      name: "Готові будинки з ділянкою",
+      itemListElement: houses.map((h, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Product",
+          name: `${h.name}, ділянка ${h.code}, ${h.town}`,
+          description: `Будинок ${h.area} м², ділянка ${h.plot} сот., котеджне містечко ${h.town}`,
+          offers: {
+            "@type": "Offer",
+            price: h.price,
+            priceCurrency: "UAH",
+            availability: h.ready ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+            seller: { "@id": "#org" },
+          },
+        },
+      })),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="R-017" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <ReadyHouses />
+  <Included />
+  <Towns />
+  <Projects />
+  <Terms />
+  <About />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>

@@ -1,0 +1,60 @@
+---
+import { houses } from "../data/site";
+const items = [
+  "Паркан по периметру",
+  "Вода",
+  "Електроенергія",
+  "Індивідуальний септик",
+  "Повне зовнішнє оздоблення",
+  "Енергозберігаючі склопакети",
+];
+---
+<section id="included" class="included" aria-labelledby="included-title">
+  <div class="container grid">
+    <div class="lead-col">
+      <h2 id="included-title">Ділянка <span class="nw">5,5–8 соток</span> уже в ціні будинку</h2>
+      <table class="plots">
+        <caption>Ділянки готових будинків у продажу</caption>
+        <tbody>
+          {houses.map((h) => (
+            <tr><th scope="row"><a href={`#house-${h.id}`}>{h.code}</a></th><td class="num">{h.plot} сот.</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <div class="body">
+      <p class="lead">Разом з готовим будинком ви отримуєте:</p>
+      <ul class="list">
+        {items.map((t) => <li>{t}</li>)}
+      </ul>
+      <p class="aside">Для будинків за проєктом базова комплектація стін: газоблок Стоунлайт D500 завтовшки 300 мм і утеплення пінополістиролом 100 мм.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .included { background: var(--color-surface); padding: var(--space-section) 0; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m); align-items: start; }
+  .lead-col { grid-column: 1 / span 5; }
+  h2 { font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: .92; }
+  .plots { margin-top: var(--space-xl); border-collapse: collapse; width: 100%; max-width: 360px; }
+  .plots caption { text-align: left; font-size: var(--text-small); font-weight: 600; color: var(--color-muted); padding-bottom: var(--space-2xs); }
+  .plots th, .plots td { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-border); text-align: left; }
+  .plots th a { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; color: var(--color-accent); text-decoration: none; line-height: 1; transition: color var(--dur-fast) var(--ease-out); }
+  .plots th a:hover { color: var(--color-accent-hover); text-decoration: underline; text-decoration-thickness: 2px; }
+  .plots th a:active { color: var(--color-text); }
+  .plots td { text-align: right; font-weight: 700; }
+  .body { grid-column: 7 / span 6; }
+  .lead { font-weight: 700; }
+  .list { margin-top: var(--space-s); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-l); }
+  .list li {
+    padding: var(--space-s) 0; border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; line-height: 1.05;
+  }
+  .aside { margin-top: var(--space-l); color: var(--color-muted); max-width: 58ch; }
+  @media (max-width: 860px) {
+    .grid { display: block; }
+    .body { margin-top: var(--space-l); }
+  }
+  @media (max-width: 480px) { .list { grid-template-columns: minmax(0, 1fr); } }
+</style>

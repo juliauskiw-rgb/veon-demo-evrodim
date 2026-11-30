@@ -1,0 +1,59 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, socials } from "../data/site";
+---
+<section id="contacts" class="contacts" aria-labelledby="contacts-title">
+  <div class="container grid">
+    <div class="main">
+      <h2 id="contacts-title">Запишіться на перегляд</h2>
+      <p class="lede">Назвіть номер ділянки, і ми покажемо будинок наживо. Можна приїхати й на екскурсію містечком.</p>
+      <a class="big-phone num" href={contacts.phone.href}>{contacts.phone.display}</a>
+      <div class="msg">
+        <a class="btn btn--light" href={contacts.viber}><Icon name="viber" />Viber</a>
+        <a class="btn btn--light" href={contacts.telegram}><Icon name="telegram" />Telegram</a>
+      </div>
+    </div>
+    <dl class="details">
+      <div><dt>Офіс продажу</dt><dd>{contacts.address}<br /><a class="tlink" href={contacts.route} rel="noopener" target="_blank">Прокласти маршрут</a></dd></div>
+      <div><dt>Графік роботи</dt><dd>{contacts.hours}</dd></div>
+      <div><dt>E-mail</dt><dd><a class="tlink" href={`mailto:${contacts.email}`}>{contacts.email}</a></dd></div>
+      <div><dt>Ми в соцмережах</dt><dd><ul class="social">{socials.map((s) => <li><a class="tlink" href={s.href} rel="noopener" target="_blank" data-rec={s.name === "YouTube" ? "R-003" : undefined}>{s.name}</a></li>)}</ul></dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .contacts {
+    background: var(--color-surface-accent); color: var(--color-accent-ink); padding: var(--space-section) 0;
+    --color-focus: var(--color-accent-ink);
+  }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m); align-items: end; }
+  .main { grid-column: 1 / span 7; min-width: 0; }
+  h2 { font-size: var(--text-h1); }
+  .lede { margin-top: var(--space-m); max-width: 40ch; font-size: 1.25rem; line-height: 1.45; }
+  .big-phone {
+    display: inline-block; margin-top: var(--space-l); font-family: var(--font-display); font-size: var(--text-display); font-weight: 700; line-height: .9;
+    text-decoration: none; white-space: nowrap; border-bottom: 3px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .big-phone:hover { border-bottom-color: var(--color-accent-ink); }
+  .big-phone:active { opacity: .85; }
+  .msg { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-l); }
+  .btn--light { border-color: var(--color-accent-ink); color: var(--color-accent-ink); background: transparent; min-width: 168px; }
+  .btn--light:hover { background: var(--color-accent-ink); color: var(--color-accent); }
+  .details { grid-column: 9 / span 4; display: grid; row-gap: var(--space-m); }
+  dt { font-size: var(--text-small); font-weight: 600; }
+  dd { margin-top: var(--space-3xs); }
+  .tlink { white-space: nowrap; }
+  .social { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
+  .social a { display: inline-block; padding: var(--space-3xs) 0; }
+  @media (max-width: 1023px) {
+    .main, .details { grid-column: 1 / -1; }
+    .details { margin-top: var(--space-xl); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-m); }
+  }
+  @media (max-width: 640px) {
+    .details { grid-template-columns: minmax(0, 1fr); }
+    .big-phone { font-size: clamp(3rem, 1rem + 12vw, 4rem); }
+    .msg .btn { flex: 1 1 140px; min-width: 0; }
+  }
+</style>

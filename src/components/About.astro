@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { NOTE } from "../data/site";
+import director from "../assets/brand/director-cut.png";
+
+const chain = ["ділянка", "будівництво", "комунікації", "обслуговування містечка"];
+---
+<section id="about" class="about" aria-labelledby="about-title">
+  <div class="container grid">
+    <div class="main">
+      <p class="figure num" aria-hidden="true">1600</p>
+      <h2 id="about-title"><span class="visually-hidden">1600 </span>збудованих будинків і весь шлях в одних руках</h2>
+      <p class="chain">
+        {chain.map((c, i) => (
+          <>
+            {i > 0 && <span class="arrow" aria-hidden="true">→</span>}
+            <span class="step">{c}</span>
+          </>
+        ))}
+      </p>
+      <p class="text">Повний цикл: підбір і придбання ділянки, будівництво, прокладання комунікацій і подальше обслуговування містечка керуючою компанією з аварійною службою.</p>
+      <FutureLink note={NOTE} class="more">Про компанію</FutureLink>
+    </div>
+    <figure class="person">
+      <div class="frame">
+        <Image src={director} alt="Олександр Кропивницький" widths={[320, 480, 640]} sizes="(min-width: 1024px) 380px, 80vw" loading="lazy" decoding="async" data-rec="R-001,R-005" />
+      </div>
+      <figcaption><strong>Олександр Кропивницький</strong><span>генеральний директор Evrodim</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .about { padding: var(--space-section) 0; border-top: 1px solid var(--color-border); }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m); align-items: center; }
+  .main { grid-column: 1 / span 7; min-width: 0; }
+  h2 { margin-top: var(--space-s); font-size: var(--text-section); max-width: 22ch; text-wrap: balance; }
+  .figure { font-family: var(--font-display); font-size: clamp(8rem, 4rem + 14vw, 15rem); font-weight: 800; line-height: .8; letter-spacing: -.01em; }
+  .chain {
+    margin-top: var(--space-xl); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2xs) var(--space-s);
+    font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; line-height: 1.1;
+  }
+  .arrow { color: var(--color-accent); }
+  .text { margin-top: var(--space-m); max-width: 52ch; color: var(--color-muted); }
+  .more { margin-top: var(--space-l); font-weight: 700; }
+  .person { grid-column: 9 / span 4; margin: 0; }
+  .frame { background: var(--color-surface); border-radius: var(--radius); padding: var(--space-l) var(--space-m) 0; overflow: hidden; }
+  .frame img { width: 100%; height: auto; }
+  figcaption { margin-top: var(--space-s); display: grid; }
+  figcaption span { color: var(--color-muted); font-size: var(--text-small); }
+  @media (max-width: 1023px) {
+    .main { grid-column: 1 / -1; }
+    .person { grid-column: 1 / span 6; margin-top: var(--space-xl); }
+  }
+  @media (max-width: 640px) {
+    .person { grid-column: 1 / -1; max-width: 360px; }
+  }
+</style>

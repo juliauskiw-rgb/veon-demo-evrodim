@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/evrodim-logo.svg";
+import FutureLink from "./FutureLink.astro";
+import { contacts, towns, projects, NOTE } from "../data/site";
+
+const allProjects = [...projects.one, ...projects.two].sort((a, b) => a.area - b.area);
+---
+<footer class="footer">
+  <div class="container">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="Evrodim, на початок сторінки"><Image src={logo} alt="" width={160} height={28} loading="lazy" /></a>
+      <a class="phone num" href={contacts.phone.href}>{contacts.phone.display}</a>
+    </div>
+    <div class="cols">
+      <nav aria-labelledby="f-towns">
+        <h2 id="f-towns">Містечка</h2>
+        <ul>{towns.map((t) => <li><FutureLink note={NOTE}>{t.name}</FutureLink></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="f-projects">
+        <h2 id="f-projects">Проєкти</h2>
+        <ul class="two">{allProjects.map((p) => <li><FutureLink note={NOTE}>{p.name}</FutureLink></li>)}</ul>
+      </nav>
+      <nav aria-labelledby="f-company">
+        <h2 id="f-company">Компанія</h2>
+        <ul>
+          <li><a class="tlink" href="#ready">Готові будинки</a></li>
+          <li><a class="tlink" href="#terms">Умови придбання</a></li>
+          <li><FutureLink note={NOTE}>Новини та акції</FutureLink></li>
+          <li><FutureLink note={NOTE}>Про компанію</FutureLink></li>
+          <li><FutureLink note={NOTE}>Політика конфіденційності</FutureLink></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Контакти</h2>
+        <ul>
+          <li><a class="tlink" href={contacts.viber}>Viber</a></li>
+          <li><a class="tlink" href={contacts.telegram}>Telegram</a></li>
+          <li><a class="tlink" href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
+          <li class="muted">{contacts.hours}</li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Інформація та ціни на сайті мають інформативний характер. * Еквівалент ціни в доларах США зазначено з інформативною метою.</p>
+  </div>
+</footer>
+
+<style>
+  .footer { padding: var(--space-2xl) 0 var(--space-xl); border-top: 1px solid var(--color-border); font-size: var(--text-small); }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-m); padding-bottom: var(--space-xl); }
+  .logo { display: block; padding: var(--space-2xs) 0; }
+  .logo img { width: 150px; height: auto; }
+  .phone { font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; line-height: 1; text-decoration: none; }
+  .phone:hover { color: var(--color-accent); }
+  .phone:active { color: var(--color-accent-hover); }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--space-m); row-gap: var(--space-l); }
+  h2 { font-family: var(--font-body); font-size: var(--text-small); font-weight: 700; color: var(--color-muted); line-height: 1.3; margin-bottom: var(--space-xs); }
+  li { padding: var(--space-3xs) 0; }
+  .two { columns: 2; column-gap: var(--space-m); }
+  .two li { break-inside: avoid; }
+  .muted { color: var(--color-muted); }
+  .legal { margin-top: var(--space-xl); padding-top: var(--space-m); border-top: 1px solid var(--color-border); color: var(--color-muted); max-width: 70ch; }
+  @media (max-width: 480px) { .two { columns: 1; } }
+  @media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  @media (max-width: 1023px) { .footer { padding-bottom: calc(var(--space-xl) + var(--bar-h)); } }
+</style>

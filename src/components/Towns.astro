@@ -1,0 +1,74 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { towns, NOTE } from "../data/site";
+import street from "../assets/town/zelenyi-bulvar.jpg";
+
+const readyLabel = (n: number) => (n === 1 ? "1 готовий будинок" : `${n} готові будинки`);
+---
+<section id="towns" class="towns on-dark" aria-labelledby="towns-title">
+  <div class="container grid">
+    <div class="main">
+      <h2 id="towns-title">П'ять містечок Evrodim за 4–36 км від Києва</h2>
+      <ol class="list">
+        {towns.map((t) => (
+          <li class:list={["row", { sold: "sold" in t && t.sold }]} data-reveal>
+            <p class="km num">{t.km}<span class="unit"> км</span></p>
+            <div class="about">
+              <h3>{t.name}</h3>
+              <p class="village">{t.village}</p>
+              <p class="fact">{t.fact}</p>
+            </div>
+            <div class="links">
+              {"ready" in t && <a class="tlink ready-link" href="#ready" data-filter-link={t.filter}>{readyLabel(t.ready)}</a>}
+              <FutureLink note={NOTE} class="future-link--end">Сторінка містечка</FutureLink>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="infra">У містечках закрита територія з охороною й відеонаглядом, керуюча компанія з аварійною службою, дитячі майданчики, асфальтовані дороги, поштомат Нової Пошти.</p>
+      <FutureLink note={NOTE} class="all">Усі містечка</FutureLink>
+    </div>
+    <figure class="photo">
+      <Image src={street} alt="Вулиця котеджного містечка Зелений бульвар з будинками за парканами" widths={[400, 640, 900, 1200]} sizes="(min-width: 1024px) 420px, 100vw" loading="lazy" decoding="async" data-rec="R-001,R-005" />
+      <figcaption>Зелений бульвар, с. Білогородка</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .towns { padding: var(--space-section) 0; }
+  .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m); align-items: start; }
+  .main { grid-column: 1 / span 8; min-width: 0; }
+  h2 { font-size: var(--text-section); }
+  .list { margin-top: var(--space-xl); }
+  .row {
+    display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; column-gap: var(--space-m); align-items: baseline;
+    padding: var(--space-m) 0; border-top: 1px solid var(--color-border-dark);
+  }
+  .km { font-family: var(--font-display); font-size: clamp(3rem, 2.2rem + 3vw, 4.5rem); font-weight: 700; line-height: .85; color: var(--color-accent-on-dark); white-space: nowrap; }
+  .unit { font-size: .45em; color: var(--color-on-dark); }
+  .about { min-width: 0; }
+  h3 { font-size: var(--text-title); }
+  .village { color: var(--color-on-dark-muted); font-size: var(--text-small); margin-top: var(--space-3xs); }
+  .fact { margin-top: var(--space-2xs); }
+  .sold .km { color: var(--color-on-dark-muted); }
+  .links { display: grid; justify-items: end; row-gap: var(--space-2xs); font-size: var(--text-small); font-weight: 600; text-align: right; }
+  .ready-link { color: var(--color-on-dark); }
+  .infra { margin-top: var(--space-l); color: var(--color-on-dark-muted); max-width: 62ch; }
+  .all { margin-top: var(--space-m); font-weight: 700; }
+  .photo { grid-column: 9 / span 4; margin: 0; position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  .photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+  figcaption { margin-top: var(--space-2xs); font-size: var(--text-small); color: var(--color-on-dark-muted); }
+
+  @media (max-width: 1023px) {
+    .main { grid-column: 1 / -1; }
+    .photo { grid-column: 1 / -1; position: static; margin-top: var(--space-xl); }
+    .photo img { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 5.5rem minmax(0, 1fr); row-gap: var(--space-s); }
+    .links { grid-column: 2; justify-items: start; text-align: left; }
+    .links :global(.future-link--end .future-link__note) { left: 0; right: auto; }
+  }
+</style>

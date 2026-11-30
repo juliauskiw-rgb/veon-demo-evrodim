@@ -1,0 +1,66 @@
+/* Hallmark · shape: custom · genre: editorial · theme: custom · job: buy · idea: "Будинок з номером ділянки: код ділянки, містечко, площа і ціна як адреса будинку, яку людина називає менеджеру, щоб приїхати й побачити його наживо" · vibe: "ясно, конкретно, ціни відкрито, без рендер-акцій" · surface: absolute
+ * paper: #FFFFFF · accent: #C2430F · display: Alumni Sans · body: Ysabeau Office · hero: 7/5, ліворуч H1, одна фраза і дзвінок; праворуч графітова панель п'яти ділянок з кодами й цінами · nav: біла фіксована шапка, логотип, 5 якорів, номер, кнопка дзвінка; на телефоні дзвінок і меню · footer: білий, містечка, проєкти, компанія, контакти, примітка про ціни · imagery: client photos · signature: помаранчеві коди ділянок на графіті, той самий код у кнопці «Хочу на перегляд»
+ * axes: white/narrow-grotesk/brand-orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a price list can read as a catalogue; the plot code carries the argument from hero to the final call */
+/* Hallmark · waive 7b · paper #FFFFFF in --color-bg · white is the logo ground and the brand paper of Evrodim, kept for recognition (concept.md §5 Look) */
+/* Hallmark · waive 38iii · the plot code (ВХ-49, ЗБ6-1) in the accent inside each house head · the code is the page signature and the identifier a buyer names to the manager */
+/* Hallmark · dismissed 23 · display-size accent is the plot code and the km figures only, the identifiers this page is built on; prose and heads stay in ink */
+/* Hallmark · dismissed 42 · footer lists 5 towns and 8 projects as future pages plus contacts; a buyer looks for a town or a project by name */
+/* Hallmark · answered F6 · Alumni Sans tabular figures open wide gaps inside prices like 6 750 000; proportional lining figures keep each price one word */
+/* Hallmark · answered F4 · the selected floor tab and town filter are state, set in ink, not a second call to action */
+/* Client design tokens: ONLY from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles (concept.md §5, «Дизайн-система для FULL») */
+  --color-bg: #FFFFFF;
+  --color-surface: #EEF4E4;
+  --color-dark: #232A26;
+  --color-text: #1E2421;
+  --color-muted: #545C57;
+  --color-on-dark: #FFFFFF;
+  --color-on-dark-muted: #B9C2BC;
+  --color-accent: #C2430F;
+  --color-accent-hover: #A9390B;
+  --color-accent-ink: #FFFFFF;
+  --color-accent-on-dark: #F07A3E;
+  --color-surface-accent: #C2430F;
+  --color-leaf: #76B82A;
+  --color-success: #3B7413;
+  --color-border: #D5DBD2;
+  --color-border-dark: #3A433E;
+  --color-dark-raise: #2B332F;
+  --color-focus: #C2430F;
+  --color-flash: #F07A3E;
+
+  /* type */
+  --font-display: "Alumni Sans Variable", "Alumni Sans", "Arial Narrow", sans-serif;
+  --font-body: "Ysabeau Office Variable", "Ysabeau Office", "Segoe UI", sans-serif;
+  --text-display: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);
+  --text-h1: clamp(3rem, 2rem + 4.2vw, 5.5rem);
+  --text-section: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-body: clamp(1.0625rem, 1.03rem + .15vw, 1.125rem);
+  --text-small: clamp(.875rem, .85rem + .1vw, .9375rem);
+
+  /* spacing, 8-step rhythm */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-s: 16px;
+  --space-m: 24px;
+  --space-l: 32px;
+  --space-xl: 48px;
+  --space-2xl: 72px;
+  --space-3xl: 128px;
+  --space-section: clamp(64px, 40px + 4.4vw, 104px);
+  --space: clamp(20px, 4px + 4.4vw, 80px);
+  --container: 1280px;
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  --radius: 4px;
+  --control-h: 52px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 520ms;
+  --dur-fast: 160ms;
+  --dur-swap: 240ms;
+}

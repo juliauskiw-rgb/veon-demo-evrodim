@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/evrodim-logo.svg";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+
+const links = [
+  { href: "#ready", label: "Готові будинки" },
+  { href: "#towns", label: "Містечка" },
+  { href: "#projects", label: "Проєкти" },
+  { href: "#terms", label: "Умови" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header">
+  <div class="container bar">
+    <a class="logo" href="#top" aria-label="Evrodim, на початок сторінки">
+      <Image src={logo} alt="" width={160} height={28} loading="eager" data-rec="R-005" />
+    </a>
+    <nav class="nav" aria-label="Розділи сторінки">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="phone num" href={contacts.phone.href}>{contacts.phone.display}</a>
+      <a class="btn btn--primary cta" href={contacts.phone.href}>Записатися на перегляд</a>
+      <a class="icon-btn call" href={contacts.phone.href} aria-label={`Подзвонити ${contacts.phone.display}`}><Icon name="phone" /></a>
+      <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Відкрити меню">
+        <Icon name="menu" class="i-open" />
+        <Icon name="close" class="i-close" />
+      </button>
+    </div>
+  </div>
+  <div class="menu" id="mobile-menu">
+    <nav class="container" aria-label="Меню">
+      <ul class="menu-links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <div class="menu-contacts">
+        <a class="btn btn--primary" href={contacts.phone.href}><Icon name="phone" />{contacts.phone.display}</a>
+        <a class="btn btn--ghost" href={contacts.viber}><Icon name="viber" />Viber</a>
+        <a class="btn btn--ghost" href={contacts.telegram}><Icon name="telegram" />Telegram</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .bar { height: var(--header-h); display: flex; align-items: center; gap: var(--space-l); }
+  .logo { display: block; flex: none; padding: var(--space-2xs) 0; }
+  .logo img { width: 140px; height: auto; }
+  .nav { margin-inline: auto; }
+  .nav ul { display: flex; gap: var(--space-m); }
+  .nav a, .menu-links a {
+    text-decoration: none; font-weight: 600; font-size: var(--text-small); white-space: nowrap;
+    display: inline-block; padding: var(--space-2xs) 0; position: relative;
+  }
+  .nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--color-accent);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .nav a:hover::after { transform: scaleX(1); }
+  .nav a:active { color: var(--color-accent); }
+  .actions { display: flex; align-items: center; gap: var(--space-m); margin-left: auto; }
+  .nav + .actions { margin-left: 0; }
+  .phone { font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .phone:hover { color: var(--color-accent); }
+  .phone:active { color: var(--color-accent-hover); }
+  .cta { min-height: 44px; }
+  .icon-btn {
+    display: none; width: 44px; height: 44px; align-items: center; justify-content: center;
+    border: 2px solid var(--color-text); border-radius: var(--radius); background: transparent; color: var(--color-text); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-text); color: var(--color-bg); }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn :global(svg) { width: 22px; height: 22px; }
+  .call { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+  .call:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); color: var(--color-accent-ink); }
+  .burger :global(.i-close) { display: none; }
+  .burger[aria-expanded="true"] :global(.i-open) { display: none; }
+  .burger[aria-expanded="true"] :global(.i-close) { display: block; }
+
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--color-bg); border-bottom: 1px solid var(--color-border);
+    padding: var(--space-s) 0 var(--space-m);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity var(--dur-swap) var(--ease-out), transform var(--dur-swap) var(--ease-out), visibility 0s linear var(--dur-swap);
+  }
+  .menu.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity var(--dur-swap) var(--ease-out), transform var(--dur-swap) var(--ease-out), visibility 0s; }
+  .menu-links a { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; padding: var(--space-xs) 0; }
+  .menu-links li + li { border-top: 1px solid var(--color-border); }
+  .menu-contacts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xs); margin-top: var(--space-s); }
+  .menu-contacts .btn--primary { grid-column: 1 / -1; }
+
+  @media (max-width: 1199px) { .phone { display: none; } }
+  @media (max-width: 1023px) {
+    .nav, .cta { display: none; }
+    .actions, .nav + .actions { gap: var(--space-2xs); margin-left: auto; }
+    .icon-btn.call { display: inline-flex; }
+    :global(.js) .burger { display: inline-flex; }
+    .logo img { width: 128px; }
+  }
+  @media (min-width: 1024px) { .menu { display: none; } }
+</style>

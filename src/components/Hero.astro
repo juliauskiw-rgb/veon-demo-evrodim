@@ -1,0 +1,122 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, houses, fmt } from "../data/site";
+---
+<section id="hero" class="hero" aria-labelledby="hero-title">
+  <div class="container grid">
+    <div class="copy">
+      <h1 id="hero-title" data-rec="R-010,G-R001,S-R102">Готові будинки з ділянкою під Києвом</h1>
+      <p class="lede">Ділянка <span class="nw">5,5–8 соток</span> уже в ціні, містечка за <span class="nw">5–36 км</span> від Києва. Назвіть номер ділянки, і ми покажемо будинок наживо.</p>
+      <div class="cta-row">
+        <a class="btn btn--primary main" href={contacts.phone.href}><Icon name="phone" />Записатися на перегляд</a>
+        <a class="phone num" href={contacts.phone.href}>{contacts.phone.display}</a>
+      </div>
+      <ul class="messengers" aria-label="Месенджери">
+        <li><a class="tlink" href={contacts.viber}><Icon name="viber" />Viber</a></li>
+        <li><a class="tlink" href={contacts.telegram}><Icon name="telegram" />Telegram</a></li>
+      </ul>
+    </div>
+
+    <div class="panel on-dark" role="group" aria-labelledby="panel-title">
+      <h2 class="panel-title" id="panel-title">У продажу зараз</h2>
+      <ol class="strips">
+        {houses.map((h, i) => (
+          <li style={`--i:${i}`}>
+            <a class="strip" href={`#house-${h.id}`} data-house={h.id}>
+              <span class="code">{h.code}</span>
+              <span class="what">
+                <span class="name">{h.name}</span>
+                <span class="town">{h.town}</span>
+                <span class="size num">{h.area} м², ділянка {h.plot} сот.{!h.ready && <>, здача 4 кв. 2026</>}</span>
+              </span>
+              <span class="price num">від {fmt(h.price)} ₴</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <nav class="quick" aria-label="Швидкі переходи">
+      <a href="#ready">Готові будинки</a>
+      <a href="#towns">Містечка</a>
+      <a href="#projects">Проєкти</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .hero { padding: var(--space-2xl) 0 calc(var(--space-section) + var(--space-s)); }
+  .grid {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-m);
+    align-items: center;
+  }
+  .copy { grid-column: 1 / span 6; padding-right: var(--space-l); }
+  h1 { font-size: var(--text-h1); font-weight: 700; letter-spacing: -.005em; }
+  .lede { margin-top: var(--space-m); max-width: 46ch; font-size: 1.25rem; line-height: 1.5; color: var(--color-muted); }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-s) var(--space-m); margin-top: var(--space-l); }
+  .phone { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
+  .phone:hover { color: var(--color-accent); }
+  .phone:active { color: var(--color-accent-hover); }
+  .messengers { display: flex; gap: var(--space-m); margin-top: var(--space-s); font-weight: 600; }
+  .messengers a { display: inline-flex; align-items: center; gap: var(--space-2xs); min-height: 44px; }
+  .messengers :global(svg) { width: 20px; height: 20px; }
+
+  .panel { grid-column: 7 / span 6; padding: var(--space-m) var(--space-m) var(--space-s); border-radius: 0; }
+  .panel-title { font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; color: var(--color-on-dark-muted); line-height: 1.3; padding-bottom: var(--space-xs); }
+  .strips li { border-top: 1px solid var(--color-border-dark); }
+  .strip {
+    display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-s);
+    padding: var(--space-xs) var(--space-2xs); margin: 0 calc(-1 * var(--space-2xs));
+    text-decoration: none; color: var(--color-on-dark);
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .strip:hover { background: var(--color-dark-raise); }
+  .strip:active { transform: scale(.99); }
+  .code { font-family: var(--font-display); font-size: 3rem; font-weight: 700; line-height: .9; color: var(--color-accent-on-dark); white-space: nowrap; }
+  .what { display: grid; min-width: 0; line-height: 1.3; }
+  .name { font-weight: 600; font-size: var(--text-small); }
+  .size { white-space: nowrap; }
+  .town, .size { font-size: var(--text-small); color: var(--color-on-dark-muted); }
+  .town { color: var(--color-on-dark); }
+  .price { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; line-height: 1; white-space: nowrap; text-align: right; }
+
+  .quick { display: none; }
+
+  /* Effect 1: strips arrive one by one; H1 and the call button are painted at once (LCP untouched). */
+  @keyframes strip-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  :global(.js) .strips li { animation: strip-in 480ms var(--ease-out) both; animation-delay: calc(120ms + var(--i) * 70ms); }
+
+  @media (max-width: 860px) {
+    .hero { padding-top: var(--space-l); }
+    .grid { display: block; min-height: 0; }
+    .copy { padding-right: 0; }
+    .lede { font-size: var(--text-body); margin-top: var(--space-s); }
+    .cta-row { margin-top: var(--space-m); }
+    .main { width: 100%; }
+    .cta-row .phone { display: none; }
+    .messengers { gap: var(--space-l); }
+    .panel { margin-top: var(--space-l); padding: var(--space-s); }
+    .strip { grid-template-columns: 4.6rem minmax(0, 1fr) auto; column-gap: var(--space-xs); }
+    .code { font-size: 2.5rem; }
+    .price { font-size: 1.375rem; }
+    .size { display: none; }
+    .quick { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin-top: var(--space-m); }
+    .quick a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-s);
+      border: 1px solid var(--color-border); border-radius: var(--radius);
+      font-weight: 600; font-size: var(--text-small); text-decoration: none; white-space: nowrap;
+      transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+    }
+    .quick a:hover { border-color: var(--color-text); }
+    .quick a:active { transform: scale(.98); }
+    :global(.js) .strips li { animation-delay: 0ms; }
+  }
+  @media (max-width: 380px) {
+    .strip { grid-template-columns: minmax(0, 1fr) auto; }
+    .what { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .strips li { animation: none; }
+    .strip:active, .quick a:active { transform: none; }
+  }
+</style>
